@@ -33,7 +33,7 @@ services:
     image: docker.io/emmann/carteirofront:latest
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=Host(`http://meucarteiro.com.br`) || Host(`www.meucarteiro.com.br`)"
+      - "traefik.http.routers.frontend.rule=Host(`meucarteiro.com.br`) || Host(`www.meucarteiro.com.br`)"
       - "traefik.http.routers.frontend.entrypoints=websecure"
       - "traefik.http.routers.frontend.tls.certresolver=myresolver"
       - "com.centurylinklabs.watchtower.enable=true"
