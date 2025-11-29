@@ -28,8 +28,8 @@ services:
       - letsencrypt:/letsencrypt
       - /var/run/docker.sock:/var/run/docker.sock
   frontend:
-    # depends_on:
-    #   - backend
+    depends_on:
+      - backend
     image: docker.io/emmann/carteirofront:latest
     labels:
       - "traefik.enable=true"
@@ -38,7 +38,17 @@ services:
       - "traefik.http.routers.frontend.tls.certresolver=myresolver"
       - "com.centurylinklabs.watchtower.enable=true"
     restart: always
+
   
+  backend:
+    image: docker.io/emmann/carteiroback:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.backend.loadbalancer.server.port=8000"
+      - "traefik.http.routers.backend.rule=Host(`meucarteiro.com.br`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.service=backend"
+    restart: always
+    env_file: .env
 
 volumes:
   letsencrypt:
